@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Test</title>
+</head>
+<body>
+    <h1>API Test</h1>
+    <div id="result"></div>
+    
+    <script>
+        async function testAPI() {
+            const resultDiv = document.getElementById('result');
+            
+            try {
+                console.log('Testing API connection...');
+                
+                // Test 1: Check if API is reachable
+                const response1 = await fetch('http://192.168.1.37:5000/api/products');
+                console.log('Products API status:', response1.status);
+                
+                if (response1.ok) {
+                    const products = await response1.json();
+                    console.log('Products found:', products.length);
+                    resultDiv.innerHTML += `<p>✅ Products API working: ${products.length} products found</p>`;
+                    
+                    // Test 2: Check best sellers
+                    const response2 = await fetch('http://192.168.1.37:5000/api/products/best-sellers');
+                    if (response2.ok) {
+                        const bestSellers = await response2.json();
+                        console.log('Best sellers found:', bestSellers.length);
+                        resultDiv.innerHTML += `<p>✅ Best Sellers API working: ${bestSellers.length} products found</p>`;
+                    } else {
+                        resultDiv.innerHTML += `<p>❌ Best Sellers API failed: ${response2.status}</p>`;
+                    }
+                    
+                    // Test 3: Check sale products
+                    const response3 = await fetch('http://192.168.1.37:5000/api/products/sale-products');
+                    if (response3.ok) {
+                        const saleProducts = await response3.json();
+                        console.log('Sale products found:', saleProducts.length);
+                        resultDiv.innerHTML += `<p>✅ Sale Products API working: ${saleProducts.length} products found</p>`;
+                    } else {
+                        resultDiv.innerHTML += `<p>❌ Sale Products API failed: ${response3.status}</p>`;
+                    }
+                    
+                } else {
+                    resultDiv.innerHTML += `<p>❌ Products API failed: ${response1.status}</p>`;
+                }
+                
+            } catch (error) {
+                console.error('API Test failed:', error);
+                resultDiv.innerHTML += `<p>❌ API Connection failed: ${error.message}</p>`;
+            }
+        }
+        
+        // Run test when page loads
+        testAPI();
+    </script>
+</body>
+</html>

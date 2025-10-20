@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+/* Elegant background gradient for the entire website */
+body {
+  background: linear-gradient(135deg, #f8f6f0 0%, #e8e2d5 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* Ensure the root element also has the gradient */
+#root {
+  background: linear-gradient(135deg, #f8f6f0 0%, #e8e2d5 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* Ensure html element doesn't have white background */
+html {
+  background: linear-gradient(135deg, #f8f6f0 0%, #e8e2d5 100%);
+  background-attachment: fixed;
+}
